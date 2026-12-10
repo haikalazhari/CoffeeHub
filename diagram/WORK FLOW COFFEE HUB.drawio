@@ -1,0 +1,144 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="WORKFLOW COFFEE HUB" id="jRljSda5KE7dadx4chC_">
+    <mxGraphModel dx="1453" dy="648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-1" parent="1" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;startSize=32;horizontal=1;horizontalStack=1;fillColor=#56301F;strokeColor=light-dark(#3F241A,#FFFFFF);fontColor=#FFF8ED;fontStyle=1;fontSize=13;fontFamily=Segoe UI, Arial;" value="WORK FLOW COFFEE HUB" vertex="1">
+          <mxGeometry height="900" width="810" x="50" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-2" parent="UwHEv-x2K6NCxSEH7Hin-1" style="swimlane;html=1;startSize=28;fillColor=#FFFEFD;strokeColor=light-dark(#D8C2AD,#FFFFFF);fontColor=#56301F;fontStyle=1;fontSize=12;fontFamily=Segoe UI, Arial;" value="Customer" vertex="1">
+          <mxGeometry height="868" width="270" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-3" parent="UwHEv-x2K6NCxSEH7Hin-2" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#56301F;strokeColor=#C58B55;strokeWidth=1.5;fontColor=#FFF8ED;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Start" vertex="1">
+          <mxGeometry height="30" width="77.5" x="97.5" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-5" parent="UwHEv-x2K6NCxSEH7Hin-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Pilih Menu &amp;amp; Tambah ke&lt;br&gt;Keranjang&amp;nbsp;" vertex="1">
+          <mxGeometry height="44" width="180" x="45" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-6" parent="UwHEv-x2K6NCxSEH7Hin-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Checkout &amp;amp; Pilih Pembayaran" vertex="1">
+          <mxGeometry height="46" width="190" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-7" parent="UwHEv-x2K6NCxSEH7Hin-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Lakukan Pembayaran" vertex="1">
+          <mxGeometry height="38" width="170" x="50" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-8" parent="UwHEv-x2K6NCxSEH7Hin-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Terima Pesanan" vertex="1">
+          <mxGeometry height="46" width="180" x="45" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-9" parent="UwHEv-x2K6NCxSEH7Hin-2" style="ellipse;html=1;shape=endState;fillColor=#70452F;strokeColor=#56301F;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="120" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-10" parent="UwHEv-x2K6NCxSEH7Hin-2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#56301F;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="End" vertex="1">
+          <mxGeometry height="26" width="40" x="155" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-4" parent="UwHEv-x2K6NCxSEH7Hin-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Login / Daftar Akun" vertex="1">
+          <mxGeometry height="38" width="170" x="45" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-23" edge="1" parent="UwHEv-x2K6NCxSEH7Hin-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;" target="UwHEv-x2K6NCxSEH7Hin-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="62" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-26" edge="1" parent="UwHEv-x2K6NCxSEH7Hin-2" source="UwHEv-x2K6NCxSEH7Hin-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;fontColor=#56301F;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFEFD;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="tidak">
+          <mxGeometry relative="1" x="-0.3095" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="179" />
+              <mxPoint x="580" y="134" />
+              <mxPoint x="20" y="134" />
+              <mxPoint x="20" y="68" />
+            </Array>
+            <mxPoint x="605" y="179" as="sourcePoint" />
+            <mxPoint x="125" y="68" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-11" parent="UwHEv-x2K6NCxSEH7Hin-1" style="swimlane;html=1;startSize=28;fillColor=#FAF4ED;strokeColor=light-dark(#D8C2AD,#FFFFFF);fontColor=#56301F;fontStyle=1;fontSize=12;fontFamily=Segoe UI, Arial;" value="Admin" vertex="1">
+          <mxGeometry height="868" width="270" x="270" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-13" parent="UwHEv-x2K6NCxSEH7Hin-11" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FAF4ED;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Proses Pesanan Customer" vertex="1">
+          <mxGeometry height="46" width="180" x="45" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-15" parent="UwHEv-x2K6NCxSEH7Hin-1" style="swimlane;html=1;startSize=28;fillColor=#FFFEFD;strokeColor=light-dark(#D8C2AD,#FFFFFF);fontColor=#56301F;fontStyle=1;fontSize=12;fontFamily=Segoe UI, Arial;" value="Sistem" vertex="1">
+          <mxGeometry height="868" width="270" x="540" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-16" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#EFE2D3;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Verifikasi Akun" vertex="1">
+          <mxGeometry height="38" width="170" x="50" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-17" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C58B55;strokeWidth=1.5;fontColor=#56301F;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Akun valid?" vertex="1">
+          <mxGeometry height="58" width="120" x="75" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-18" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#EFE2D3;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Tampilkan Dashboard&amp;nbsp;" vertex="1">
+          <mxGeometry height="44" width="190" x="40" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-20" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#EFE2D3;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Simpan Item&amp;nbsp;&lt;br&gt;Keranjang Customer" vertex="1">
+          <mxGeometry height="44" width="180" x="45" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-21" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#EFE2D3;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="Simpan Pesanan&amp;nbsp;" vertex="1">
+          <mxGeometry height="44" width="190" x="45" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-22" parent="UwHEv-x2K6NCxSEH7Hin-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#EFE2D3;strokeColor=#70452F;strokeWidth=1.5;fontColor=#493629;fontStyle=1;fontSize=10;fontFamily=Segoe UI, Arial;" value="Update Status Pesanan" vertex="1">
+          <mxGeometry height="44" width="200" x="35" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-40" edge="1" parent="UwHEv-x2K6NCxSEH7Hin-1" source="UwHEv-x2K6NCxSEH7Hin-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#FFE6CC);" target="UwHEv-x2K6NCxSEH7Hin-22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="712" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-24" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-25" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;" target="UwHEv-x2K6NCxSEH7Hin-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-27" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;fontColor=#56301F;fontStyle=1;fontSize=11;labelBackgroundColor=#FFFEFD;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="UwHEv-x2K6NCxSEH7Hin-18" value="ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-30" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;entryX=0.5;entryY=0;" target="UwHEv-x2K6NCxSEH7Hin-5">
+          <mxGeometry relative="1" x="0.0762" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="400" />
+              <mxPoint x="175" y="400" />
+            </Array>
+            <mxPoint x="725" y="340" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-31" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-32" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-33" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;" target="UwHEv-x2K6NCxSEH7Hin-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;entryX=0;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="586" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-35" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="661" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-38" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="UwHEv-x2K6NCxSEH7Hin-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UwHEv-x2K6NCxSEH7Hin-39" edge="1" parent="1" source="UwHEv-x2K6NCxSEH7Hin-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56301F;strokeWidth=1.5;endArrow=classic;endFill=1;" target="UwHEv-x2K6NCxSEH7Hin-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
