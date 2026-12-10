@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,12 +14,24 @@ import com.voidsyntax.coffeehub.model.Product;
 
 public class ProductDAO {
 
+    static {
+        hapusKolomImagePath();
+    }
+
+    private static void hapusKolomImagePath() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("ALTER TABLE products DROP COLUMN IF EXISTS image_path");
+        } catch (Exception ignored) {
+        }
+    }
+
     // Menambahkan produk baru
     public boolean tambah(Product product) {
         String sql = """
                 INSERT INTO products
-                (category_id, name, description, price, stock, image_path, is_available)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                (category_id, name, description, price, stock, is_available)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -34,8 +47,7 @@ public class ProductDAO {
             stmt.setString(3, product.getDeskripsi());
             stmt.setBigDecimal(4, product.getHarga());
             stmt.setInt(5, product.getStok());
-            stmt.setString(6, product.getGambar());
-            stmt.setBoolean(7, product.isTersedia());
+            stmt.setBoolean(6, product.isTersedia());
 
             return stmt.executeUpdate() > 0;
 
@@ -136,7 +148,7 @@ public class ProductDAO {
         String sql = """
                 UPDATE products
                 SET category_id = ?, name = ?, description = ?,
-                    price = ?, stock = ?, image_path = ?, is_available = ?
+                    price = ?, stock = ?, is_available = ?
                 WHERE id = ?
                 """;
 
@@ -153,9 +165,8 @@ public class ProductDAO {
             stmt.setString(3, product.getDeskripsi());
             stmt.setBigDecimal(4, product.getHarga());
             stmt.setInt(5, product.getStok());
-            stmt.setString(6, product.getGambar());
-            stmt.setBoolean(7, product.isTersedia());
-            stmt.setInt(8, product.getId());
+            stmt.setBoolean(6, product.isTersedia());
+            stmt.setInt(7, product.getId());
 
             return stmt.executeUpdate() > 0;
 
@@ -202,7 +213,7 @@ public class ProductDAO {
                 rs.getString("description"),
                 rs.getBigDecimal("price"),
                 rs.getInt("stock"),
-                rs.getString("image_path"),
+                null,
                 rs.getBoolean("is_available"),
                 category
         );

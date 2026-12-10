@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="CoffeeHub ERD" id="Y567Q3iofkhTRWupH89J">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-5" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#4E342E;fontColor=#FFFFFF;strokeColor=#3E2723;strokeWidth=1.5;fontSize=13;fontFamily=Segoe UI, Helvetica;shadow=1;arcSize=6;" value="&lt;b&gt;categories&lt;/b&gt;" vertex="1">
+          <mxGeometry height="128" width="330" x="70" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-6" parent="FkU2cDM39Vl_Hqnvbjwe-5" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;id&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;AUTO_INCREMENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="330" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-7" parent="FkU2cDM39Vl_Hqnvbjwe-5" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;name&lt;/b&gt; : VARCHAR(100) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="330" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-8" parent="FkU2cDM39Vl_Hqnvbjwe-5" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;description&lt;/b&gt; : TEXT &lt;font color=&quot;#8D6E63&quot;&gt;NULL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-9" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#4E342E;fontColor=#FFFFFF;strokeColor=#3E2723;strokeWidth=1.5;fontSize=13;fontFamily=Segoe UI, Helvetica;shadow=1;arcSize=6;" value="&lt;b&gt;products&lt;/b&gt;" vertex="1">
+          <mxGeometry height="288" width="360" x="520" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-10" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;id&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;AUTO_INCREMENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-11" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#1565C0&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;category_id&lt;/b&gt; : INT &lt;font color=&quot;#8D6E63&quot;&gt;NULL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-12" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;name&lt;/b&gt; : VARCHAR(100) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-13" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;description&lt;/b&gt; : TEXT &lt;font color=&quot;#8D6E63&quot;&gt;NULL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-14" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;price&lt;/b&gt; : DECIMAL(12,2) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-15" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;stock&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;DEFAULT 0&lt;/i&gt;&lt;/font&gt; &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-16" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;image_path&lt;/b&gt; : VARCHAR(255) &lt;font color=&quot;#8D6E63&quot;&gt;NULL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-17" parent="FkU2cDM39Vl_Hqnvbjwe-9" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;is_available&lt;/b&gt; : BOOLEAN &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;DEFAULT TRUE&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-18" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#4E342E;fontColor=#FFFFFF;strokeColor=#3E2723;strokeWidth=1.5;fontSize=13;fontFamily=Segoe UI, Helvetica;shadow=1;arcSize=6;" value="&lt;b&gt;users&lt;/b&gt;" vertex="1">
+          <mxGeometry height="256" width="380" x="1000" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-19" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;id&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;AUTO_INCREMENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-20" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;name&lt;/b&gt; : VARCHAR(100) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-21" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;email&lt;/b&gt; : VARCHAR(100) &lt;font color=&quot;#2E7D32&quot;&gt;&lt;b&gt;[UQ]&lt;/b&gt;&lt;/font&gt; &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-22" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;no_telepon&lt;/b&gt; : VARCHAR(20) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-23" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;password_hash&lt;/b&gt; : VARCHAR(255) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-24" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;role&lt;/b&gt; : ENUM(&#39;ADMIN&#39;, &#39;PELANGGAN&#39;) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-25" parent="FkU2cDM39Vl_Hqnvbjwe-18" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;created_at&lt;/b&gt; : TIMESTAMP &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;DEFAULT CURRENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-26" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#4E342E;fontColor=#FFFFFF;strokeColor=#3E2723;strokeWidth=1.5;fontSize=13;fontFamily=Segoe UI, Helvetica;shadow=1;arcSize=6;" value="&lt;b&gt;orders&lt;/b&gt;" vertex="1">
+          <mxGeometry height="288" width="380" x="1000" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-27" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;id&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;AUTO_INCREMENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-28" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;order_code&lt;/b&gt; : VARCHAR(50) &lt;font color=&quot;#2E7D32&quot;&gt;&lt;b&gt;[UQ]&lt;/b&gt;&lt;/font&gt; &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-29" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#1565C0&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;user_id&lt;/b&gt; : INT &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-30" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;order_date&lt;/b&gt; : DATETIME &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-31" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;total_amount&lt;/b&gt; : DECIMAL(12,2) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-32" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;payment_method&lt;/b&gt; : ENUM(&#39;TUNAI&#39;) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="380" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-33" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;payment_status&lt;/b&gt; : ENUM(&#39;BELUM_BAYAR&#39;, &#39;LUNAS&#39;)" vertex="1">
+          <mxGeometry height="32" width="380" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-34" parent="FkU2cDM39Vl_Hqnvbjwe-26" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;order_status&lt;/b&gt; : ENUM(&#39;MENUNGGU&#39;, ... , &#39;SELESAI&#39;)" vertex="1">
+          <mxGeometry height="32" width="380" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-35" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#4E342E;fontColor=#FFFFFF;strokeColor=#3E2723;strokeWidth=1.5;fontSize=13;fontFamily=Segoe UI, Helvetica;shadow=1;arcSize=6;" value="&lt;b&gt;order_details&lt;/b&gt;" vertex="1">
+          <mxGeometry height="224" width="360" x="520" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-36" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;id&lt;/b&gt; : INT &lt;font color=&quot;#757575&quot;&gt;&lt;i&gt;AUTO_INCREMENT&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-37" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#1565C0&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;order_id&lt;/b&gt; : INT &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-38" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&lt;font color=&quot;#1565C0&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt; &amp;nbsp; &lt;b&gt;product_id&lt;/b&gt; : INT &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-39" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;quantity&lt;/b&gt; : INT &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-40" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;unit_price&lt;/b&gt; : DECIMAL(12,2) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-41" parent="FkU2cDM39Vl_Hqnvbjwe-35" style="text;strokeColor=#EFEBE9;fillColor=#FDFCFA;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Segoe UI, Arial;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &lt;b&gt;subtotal&lt;/b&gt; : DECIMAL(12,2) &lt;font color=&quot;#C62828&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="360" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-45" edge="1" parent="1" source="FkU2cDM39Vl_Hqnvbjwe-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#4E342E;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Segoe UI;fontSize=10;fontColor=#3E2723;labelBackgroundColor=#FFFFFF;labelBorderColor=#D7CCC8;" target="FkU2cDM39Vl_Hqnvbjwe-11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="208" />
+              <mxPoint x="460" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-46" edge="1" parent="1" source="FkU2cDM39Vl_Hqnvbjwe-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#4E342E;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Segoe UI;fontSize=10;fontColor=#3E2723;labelBackgroundColor=#FFFFFF;labelBorderColor=#D7CCC8;" target="FkU2cDM39Vl_Hqnvbjwe-26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-47" edge="1" parent="1" source="FkU2cDM39Vl_Hqnvbjwe-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#4E342E;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Segoe UI;fontSize=10;fontColor=#3E2723;labelBackgroundColor=#FFFFFF;labelBorderColor=#D7CCC8;" target="FkU2cDM39Vl_Hqnvbjwe-35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FkU2cDM39Vl_Hqnvbjwe-48" edge="1" parent="1" source="FkU2cDM39Vl_Hqnvbjwe-27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#4E342E;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;fontFamily=Segoe UI;fontSize=10;fontColor=#3E2723;labelBackgroundColor=#FFFFFF;labelBorderColor=#D7CCC8;" target="FkU2cDM39Vl_Hqnvbjwe-37" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="558" />
+              <mxPoint x="940" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

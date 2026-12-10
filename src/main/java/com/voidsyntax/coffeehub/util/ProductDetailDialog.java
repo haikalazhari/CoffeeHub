@@ -87,15 +87,18 @@ public class ProductDetailDialog {
         Region headerSpacer = new Region();
         HBox.setHgrow(headerSpacer, Priority.ALWAYS);
 
-        Button closeBtn = new Button("✕");
+        Button closeBtn = new Button("×");
         closeBtn.setStyle(
-                "-fx-background-color: rgba(255,255,255,0.15);" +
+                "-fx-background-color: rgba(255,255,255,0.18);" +
                 "-fx-text-fill: #FFF8ED;" +
-                "-fx-font-size: 13px;" +
+                "-fx-font-size: 18px;" +
                 "-fx-font-weight: bold;" +
-                "-fx-background-radius: 15;" +
-                "-fx-min-width: 30; -fx-min-height: 30;" +
-                "-fx-max-width: 30; -fx-max-height: 30;" +
+                "-fx-padding: 0;" +
+                "-fx-alignment: center;" +
+                "-fx-background-radius: 16;" +
+                "-fx-pref-width: 32; -fx-pref-height: 32;" +
+                "-fx-min-width: 32; -fx-min-height: 32;" +
+                "-fx-max-width: 32; -fx-max-height: 32;" +
                 "-fx-cursor: hand;"
         );
         closeBtn.setOnAction(e -> dialogStage.close());

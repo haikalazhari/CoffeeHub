@@ -28,6 +28,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 
 public class CustomerCheckoutController {
@@ -59,6 +61,12 @@ public class CustomerCheckoutController {
     @FXML
     private Label paymentDetailLabel;
 
+    @FXML
+    private VBox qrisBarcodeContainer;
+
+    @FXML
+    private ImageView qrisBarcodeImageView;
+
     private final OrderDAO orderDAO = new OrderDAO();
     private final ProductDAO productDAO = new ProductDAO();
 
@@ -82,12 +90,40 @@ public class CustomerCheckoutController {
     private void initialize() {
         tampilkanRingkasanCheckout();
 
-        if (paymentToggleGroup != null) {
-            paymentToggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
-                perbaruiInfoPembayaran();
-            });
-            perbaruiInfoPembayaran();
+        if (qrisBarcodeImageView != null && qrisBarcodeImageView.getImage() == null) {
+            try {
+                qrisBarcodeImageView.setImage(new Image(getClass().getResourceAsStream("/images/qris-barcode.png")));
+            } catch (Exception e) {
+                System.err.println("Gagal memuat gambar barcode QRIS: " + e.getMessage());
+            }
         }
+
+        if (tunaiRadio != null) {
+            tunaiRadio.selectedProperty().addListener((obs, oldVal, newVal) -> perbaruiInfoPembayaran());
+            tunaiRadio.setOnAction(e -> perbaruiInfoPembayaran());
+        }
+        if (qrisRadio != null) {
+            qrisRadio.selectedProperty().addListener((obs, oldVal, newVal) -> perbaruiInfoPembayaran());
+            qrisRadio.setOnAction(e -> perbaruiInfoPembayaran());
+        }
+        if (bcaRadio != null) {
+            bcaRadio.selectedProperty().addListener((obs, oldVal, newVal) -> perbaruiInfoPembayaran());
+            bcaRadio.setOnAction(e -> perbaruiInfoPembayaran());
+        }
+
+        if (paymentToggleGroup != null) {
+            paymentToggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> perbaruiInfoPembayaran());
+        } else if (tunaiRadio != null && tunaiRadio.getToggleGroup() != null) {
+            paymentToggleGroup = tunaiRadio.getToggleGroup();
+            paymentToggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> perbaruiInfoPembayaran());
+        }
+
+        perbaruiInfoPembayaran();
+    }
+
+    @FXML
+    public void handlePaymentMethodChanged() {
+        perbaruiInfoPembayaran();
     }
 
     private void perbaruiInfoPembayaran() {
@@ -96,24 +132,34 @@ public class CustomerCheckoutController {
         }
 
         if (qrisRadio != null && qrisRadio.isSelected()) {
+            if (qrisBarcodeContainer != null) {
+                qrisBarcodeContainer.setVisible(true);
+                qrisBarcodeContainer.setManaged(true);
+            }
             paymentTitleLabel.setText("📱 Pembayaran via QRIS");
             paymentDetailLabel.setText(
                     "NMID: ID1020304050607\n"
                     + "Merchant: CoffeeHub Official\n"
-                    + "Scan QRIS via BCA, Mandiri, GoPay, OVO, Dana, dll."
-            );
-        } else if (bcaRadio != null && bcaRadio.isSelected()) {
-            paymentTitleLabel.setText("💳 Transfer Bank BCA");
-            paymentDetailLabel.setText(
-                    "No. Rekening: 8831 2345 6789\n"
-                    + "Atas Nama: CoffeeHub Indonesia\n"
-                    + "Transfer sesuai total belanja & simpan bukti transfer."
+                    + "Scan barcode QRIS di bawah menggunakan m-Banking atau e-Wallet favorit Anda."
             );
         } else {
-            paymentTitleLabel.setText("💵 Pembayaran Tunai");
-            paymentDetailLabel.setText(
-                    "Bayar langsung secara tunai di meja kasir saat mengambil pesanan."
-            );
+            if (qrisBarcodeContainer != null) {
+                qrisBarcodeContainer.setVisible(false);
+                qrisBarcodeContainer.setManaged(false);
+            }
+            if (bcaRadio != null && bcaRadio.isSelected()) {
+                paymentTitleLabel.setText("💳 Transfer Bank BCA");
+                paymentDetailLabel.setText(
+                        "No. Rekening: 8831 2345 6789\n"
+                        + "Atas Nama: CoffeeHub Indonesia\n"
+                        + "Transfer sesuai total belanja & simpan bukti transfer."
+                );
+            } else {
+                paymentTitleLabel.setText("💵 Pembayaran Tunai");
+                paymentDetailLabel.setText(
+                        "Bayar langsung secara tunai di meja kasir saat mengambil pesanan."
+                );
+            }
         }
     }
 
@@ -304,7 +350,7 @@ public class CustomerCheckoutController {
             CartManager.kosongkanKeranjang(userId);
 
             String instruksiBayar = switch (paymentMethod) {
-                case QRIS -> "Silakan scan QRIS CoffeeHub (NMID: ID1020304050607) sebesar "
+                case QRIS -> "Silakan scan barcode QRIS CoffeeHub (NMID: ID1020304050607) sebesar "
                         + currencyFormat.format(total) + " dan tunjukkan bukti ke kasir.";
                 case TRANSFER_BCA -> "Silakan transfer ke BCA 8831 2345 6789 a/n CoffeeHub Indonesia sebesar "
                         + currencyFormat.format(total) + " dan tunjukkan bukti ke kasir.";

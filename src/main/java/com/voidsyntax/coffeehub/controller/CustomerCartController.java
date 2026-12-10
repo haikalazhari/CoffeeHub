@@ -111,6 +111,13 @@ public class CustomerCartController {
 
         tampilkanKeranjang();
 
+        if (orderNotesField != null) {
+            orderNotesField.setText(CartManager.getCatatan(userId));
+            orderNotesField.textProperty().addListener((obs, oldVal, newVal) -> {
+                CartManager.setCatatan(userId, newVal);
+            });
+        }
+
         if (paymentToggleGroup != null) {
             paymentToggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
                 perbaruiInfoPembayaran();
@@ -568,6 +575,7 @@ public class CustomerCartController {
             if (orderNotesField != null) {
                 orderNotesField.clear();
             }
+            CartManager.setCatatan(userId, "");
 
             String instruksiBayar = switch (paymentMethod) {
                 case QRIS -> "Silakan scan QRIS CoffeeHub (NMID: ID1020304050607) sebesar "

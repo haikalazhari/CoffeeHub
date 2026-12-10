@@ -158,16 +158,13 @@ public class CategoriesController {
     @FXML
     private void handleAddCategory() {
 
-        Dialog<Category> dialog = buatDialogKategori(
-                "Add Category",
-                "Add New Category",
+        Category result = AlertUtil.formKategori(
+                categoryTable.getScene().getWindow(),
                 null
         );
 
-        Optional<Category> result = dialog.showAndWait();
-
-        result.ifPresent(category -> {
-            boolean berhasil = categoryDAO.tambah(category);
+        if (result != null) {
+            boolean berhasil = categoryDAO.tambah(result);
 
             if (berhasil) {
                 tampilkanInformasi("Kategori berhasil ditambahkan.");
@@ -175,21 +172,18 @@ public class CategoriesController {
             } else {
                 tampilkanError("Gagal menambahkan kategori.");
             }
-        });
+        }
     }
 
     // Mengedit kategori
     private void handleEditCategory(Category category) {
 
-        Dialog<Category> dialog = buatDialogKategori(
-                "Edit Category",
-                "Edit Category",
+        Category kategoriBaru = AlertUtil.formKategori(
+                categoryTable.getScene().getWindow(),
                 category
         );
 
-        Optional<Category> result = dialog.showAndWait();
-
-        result.ifPresent(kategoriBaru -> {
+        if (kategoriBaru != null) {
 
             category.setNama(kategoriBaru.getNama());
             category.setDeskripsi(kategoriBaru.getDeskripsi());
@@ -202,84 +196,7 @@ public class CategoriesController {
             } else {
                 tampilkanError("Gagal memperbarui kategori.");
             }
-        });
-    }
-
-    // Membuat dialog tambah dan edit
-    private Dialog<Category> buatDialogKategori(
-            String judul,
-            String header,
-            Category category) {
-
-        Dialog<Category> dialog = new Dialog<>();
-
-        dialog.setTitle(judul);
-        dialog.setHeaderText(header);
-
-        ButtonType saveButton = new ButtonType(
-                "Save",
-                ButtonBar.ButtonData.OK_DONE
-        );
-
-        dialog.getDialogPane().getButtonTypes().addAll(
-                saveButton,
-                ButtonType.CANCEL
-        );
-
-        TextField nameField = new TextField();
-        nameField.setPromptText("Enter category name");
-
-        TextArea descriptionField = new TextArea();
-        descriptionField.setPromptText("Enter category description");
-        descriptionField.setPrefRowCount(3);
-        descriptionField.setWrapText(true);
-
-        if (category != null) {
-            nameField.setText(category.getNama());
-            descriptionField.setText(category.getDeskripsi());
         }
-
-        GridPane grid = new GridPane();
-        grid.setHgap(10);
-        grid.setVgap(12);
-
-        grid.add(new Label("Category Name:"), 0, 0);
-        grid.add(nameField, 1, 0);
-
-        grid.add(new Label("Description:"), 0, 1);
-        grid.add(descriptionField, 1, 1);
-
-        dialog.getDialogPane().setContent(grid);
-
-        Button save = (Button) dialog.getDialogPane()
-                .lookupButton(saveButton);
-
-        save.addEventFilter(
-                javafx.event.ActionEvent.ACTION,
-                event -> {
-                    if (nameField.getText().trim().isEmpty()) {
-                        event.consume();
-                        tampilkanPeringatan(
-                                "Nama kategori wajib diisi."
-                        );
-                    }
-                }
-        );
-
-        dialog.setResultConverter(button -> {
-
-            if (button == saveButton) {
-                return new Category(
-                        category != null ? category.getId() : 0,
-                        nameField.getText().trim(),
-                        descriptionField.getText().trim()
-                );
-            }
-
-            return null;
-        });
-
-        return dialog;
     }
 
     // Menghapus kategori

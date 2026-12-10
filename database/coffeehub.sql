@@ -47,7 +47,6 @@ CREATE TABLE IF NOT EXISTS products (
     description TEXT,
     price DECIMAL(12,2) NOT NULL,
     stock INT NOT NULL DEFAULT 0,
-    image_path VARCHAR(255),
     is_available BOOLEAN NOT NULL DEFAULT TRUE,
 
     CONSTRAINT fk_products_categories
@@ -68,7 +67,7 @@ CREATE TABLE IF NOT EXISTS orders (
     order_date DATETIME NOT NULL,
     total_amount DECIMAL(12,2) NOT NULL,
 
-    payment_method ENUM('TUNAI')
+    payment_method ENUM('TUNAI', 'QRIS', 'TRANSFER_BCA')
         NOT NULL DEFAULT 'TUNAI',
 
     payment_status ENUM('BELUM_BAYAR', 'LUNAS')
@@ -81,6 +80,8 @@ CREATE TABLE IF NOT EXISTS orders (
         'SELESAI',
         'DIBATALKAN'
     ) NOT NULL DEFAULT 'MENUNGGU',
+
+    notes TEXT NULL,
 
     CONSTRAINT fk_orders_users
         FOREIGN KEY (user_id)

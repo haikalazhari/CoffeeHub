@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 
 import com.voidsyntax.coffeehub.enums.OrderStatus;
+import com.voidsyntax.coffeehub.model.Category;
 import com.voidsyntax.coffeehub.model.Order;
 import com.voidsyntax.coffeehub.model.OrderDetail;
 
@@ -15,6 +16,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
@@ -702,6 +704,176 @@ public class AlertUtil {
         dialogStage.setScene(scene);
         dialogStage.setResizable(false);
         dialogStage.setMinWidth(380);
+        dialogStage.setMaxWidth(480);
+        dialogStage.centerOnScreen();
+
+        dialogStage.showAndWait();
+
+        return result[0];
+    }
+
+    /**
+     * Dialog kustom untuk menambah atau mengedit kategori menu agar selaras dengan tema CoffeeHub.
+     */
+    public static Category formKategori(Window owner, Category category) {
+        boolean isEdit = category != null;
+
+        Stage dialogStage = new Stage();
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        if (owner != null) {
+            dialogStage.initOwner(owner);
+        }
+        dialogStage.setTitle(isEdit ? "Edit Category - CoffeeHub" : "Add Category - CoffeeHub");
+
+        try {
+            Image icon = new Image(AlertUtil.class.getResourceAsStream("/images/coffeehub-logo.png"));
+            dialogStage.getIcons().add(icon);
+        } catch (Exception ignored) {
+        }
+
+        final Category[] result = {null};
+
+        // Header dialog
+        HBox headerBox = new HBox(14);
+        headerBox.setAlignment(Pos.CENTER_LEFT);
+        headerBox.setPadding(new Insets(18, 24, 18, 24));
+        headerBox.setStyle("-fx-background-color: linear-gradient(to right, #56301F, #3F241A);");
+
+        StackPane iconCircle = new StackPane();
+        iconCircle.setPrefSize(38, 38);
+        iconCircle.setMaxSize(38, 38);
+        iconCircle.setMinSize(38, 38);
+        iconCircle.setStyle(
+                "-fx-background-color: #70452F;"
+                + "-fx-background-radius: 19;"
+                + "-fx-border-color: #C58B55;"
+                + "-fx-border-radius: 19;"
+                + "-fx-border-width: 1.5;"
+        );
+
+        Label iconLabel = new Label("🏷");
+        iconLabel.setStyle("-fx-font-size: 16px;");
+        iconCircle.getChildren().add(iconLabel);
+
+        VBox titleBox = new VBox(3);
+        Label headerLabel = new Label(isEdit ? "Edit Category" : "Add New Category");
+        headerLabel.setStyle("-fx-text-fill: #FFF8ED; -fx-font-size: 16px; -fx-font-weight: bold;");
+        Label subLabel = new Label(isEdit ? "Perbarui informasi kategori menu" : "Tambahkan kategori menu CoffeeHub");
+        subLabel.setStyle("-fx-text-fill: #D9BDA4; -fx-font-size: 12px;");
+        titleBox.getChildren().addAll(headerLabel, subLabel);
+
+        headerBox.getChildren().addAll(iconCircle, titleBox);
+
+        // Content dialog
+        VBox contentBox = new VBox(12);
+        contentBox.setPadding(new Insets(22, 26, 20, 26));
+        contentBox.setStyle("-fx-background-color: #FFFEFD;");
+
+        Label nameLabel = new Label("Category Name");
+        nameLabel.setStyle("-fx-text-fill: #56301F; -fx-font-size: 13px; -fx-font-weight: bold;");
+
+        TextField nameField = new TextField();
+        nameField.setPromptText("Enter category name");
+        nameField.setStyle(
+                "-fx-background-color: white; -fx-border-color: #D8C7B8; -fx-border-radius: 8; "
+                + "-fx-background-radius: 8; -fx-font-size: 13px; -fx-padding: 9 12; -fx-text-fill: #3F241A;"
+        );
+
+        Label descLabel = new Label("Description");
+        descLabel.setStyle("-fx-text-fill: #56301F; -fx-font-size: 13px; -fx-font-weight: bold;");
+
+        TextArea descriptionField = new TextArea();
+        descriptionField.setPromptText("Enter category description");
+        descriptionField.setPrefRowCount(3);
+        descriptionField.setWrapText(true);
+        descriptionField.setStyle(
+                "-fx-background-color: white; -fx-border-color: #D8C7B8; -fx-border-radius: 8; "
+                + "-fx-background-radius: 8; -fx-font-size: 13px; -fx-text-fill: #3F241A;"
+        );
+
+        if (category != null) {
+            nameField.setText(category.getNama());
+            descriptionField.setText(category.getDeskripsi());
+        }
+
+        Label errorLabel = new Label();
+        errorLabel.setStyle("-fx-text-fill: #B91C1C; -fx-font-size: 12px;");
+        errorLabel.setVisible(false);
+        errorLabel.setManaged(false);
+
+        contentBox.getChildren().addAll(nameLabel, nameField, descLabel, descriptionField, errorLabel);
+
+        // Footer / Button bar
+        HBox buttonBar = new HBox(12);
+        buttonBar.setAlignment(Pos.CENTER_RIGHT);
+        buttonBar.setPadding(new Insets(14, 24, 18, 24));
+        buttonBar.setStyle(
+                "-fx-background-color: #F8F3ED;"
+                + "-fx-border-color: #EFE6DC transparent transparent transparent;"
+                + "-fx-border-width: 1;"
+        );
+
+        Button cancelButton = new Button("Cancel");
+        cancelButton.setStyle(
+                "-fx-background-color: white;"
+                + "-fx-text-fill: #6D5A4D;"
+                + "-fx-font-weight: bold;"
+                + "-fx-font-size: 13px;"
+                + "-fx-background-radius: 8;"
+                + "-fx-border-color: #D8C7B8;"
+                + "-fx-border-radius: 8;"
+                + "-fx-padding: 8 20;"
+                + "-fx-cursor: hand;"
+        );
+        cancelButton.setOnAction(e -> {
+            result[0] = null;
+            dialogStage.close();
+        });
+
+        Button saveButton = new Button("Save");
+        saveButton.setStyle(
+                "-fx-background-color: #70452F;"
+                + "-fx-text-fill: white;"
+                + "-fx-font-weight: bold;"
+                + "-fx-font-size: 13px;"
+                + "-fx-background-radius: 8;"
+                + "-fx-padding: 8 24;"
+                + "-fx-cursor: hand;"
+        );
+        saveButton.setOnAction(e -> {
+            String nama = nameField.getText().trim();
+            if (nama.isEmpty()) {
+                errorLabel.setText("Nama kategori wajib diisi.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            result[0] = new Category(
+                    isEdit ? category.getId() : 0,
+                    nama,
+                    descriptionField.getText().trim()
+            );
+            dialogStage.close();
+        });
+
+        buttonBar.getChildren().addAll(cancelButton, saveButton);
+
+        VBox root = new VBox(headerBox, contentBox, buttonBar);
+        root.setStyle(
+                "-fx-background-color: white;"
+                + "-fx-background-radius: 12;"
+                + "-fx-border-color: #E8D8C8;"
+                + "-fx-border-radius: 12;"
+        );
+
+        Scene scene = new Scene(root);
+        try {
+            scene.getStylesheets().add(AlertUtil.class.getResource("/css/style.css").toExternalForm());
+        } catch (Exception ignored) {
+        }
+        dialogStage.setScene(scene);
+        dialogStage.setResizable(false);
+        dialogStage.setMinWidth(440);
         dialogStage.setMaxWidth(480);
         dialogStage.centerOnScreen();
 

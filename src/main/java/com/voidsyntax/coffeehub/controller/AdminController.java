@@ -524,14 +524,10 @@ public class AdminController {
 
     // Menampilkan pesan error
     private void tampilkanError(String pesan) {
-
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-
-        alert.setTitle("CoffeeHub Admin");
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
-
-        alert.showAndWait();
+        javafx.stage.Window owner = contentArea != null && contentArea.getScene() != null
+                ? contentArea.getScene().getWindow()
+                : null;
+        AlertUtil.error(owner, "CoffeeHub Admin", "Terjadi Kesalahan", pesan);
     }
 
     // Menangani Logout

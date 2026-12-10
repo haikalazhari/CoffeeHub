@@ -351,19 +351,17 @@ public class CustomerController {
     }
 
     private void tampilkanPesan(String pesan) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("CoffeeHub");
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
-        alert.showAndWait();
+        javafx.stage.Window owner = contentArea != null && contentArea.getScene() != null
+                ? contentArea.getScene().getWindow()
+                : null;
+        AlertUtil.sukses(owner, "CoffeeHub", "Informasi", pesan);
     }
 
     private void tampilkanError(String pesan) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText("Terjadi Kesalahan");
-        alert.setContentText(pesan);
-        alert.showAndWait();
+        javafx.stage.Window owner = contentArea != null && contentArea.getScene() != null
+                ? contentArea.getScene().getWindow()
+                : null;
+        AlertUtil.error(owner, "Error", "Terjadi Kesalahan", pesan);
     }
 
     @FXML

@@ -7,6 +7,8 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -88,13 +90,13 @@
                           -fx-text-fill: #493629;"/>
 
             <VBox spacing="10">
-                <RadioButton fx:id="tunaiRadio" text="💵 Tunai (Cash di Kasir)" selected="true">
+                <RadioButton fx:id="tunaiRadio" text="💵 Tunai (Cash di Kasir)" selected="true" onAction="#handlePaymentMethodChanged">
                     <toggleGroup>
                         <ToggleGroup fx:id="paymentToggleGroup"/>
                     </toggleGroup>
                 </RadioButton>
-                <RadioButton fx:id="qrisRadio" text="📱 QRIS (NMID: ID1020304050607)" toggleGroup="$paymentToggleGroup"/>
-                <RadioButton fx:id="bcaRadio" text="💳 Transfer Bank BCA" toggleGroup="$paymentToggleGroup"/>
+                <RadioButton fx:id="qrisRadio" text="📱 QRIS (NMID: ID1020304050607)" toggleGroup="$paymentToggleGroup" onAction="#handlePaymentMethodChanged"/>
+                <RadioButton fx:id="bcaRadio" text="💳 Transfer Bank BCA" toggleGroup="$paymentToggleGroup" onAction="#handlePaymentMethodChanged"/>
             </VBox>
 
             <VBox fx:id="paymentInfoBox" spacing="5"
@@ -108,6 +110,43 @@
                 <Label fx:id="paymentDetailLabel" wrapText="true"
                        text="Bayar langsung di meja kasir saat mengambil pesanan."
                        style="-fx-font-size: 12px; -fx-text-fill: #8B7562;"/>
+            </VBox>
+
+            <VBox fx:id="qrisBarcodeContainer"
+                  alignment="CENTER"
+                  spacing="10"
+                  visible="false"
+                  managed="false"
+                  style="-fx-background-color: #FAF4ED;
+                         -fx-padding: 18;
+                         -fx-background-radius: 10;
+                         -fx-border-color: #E8D8C8;
+                         -fx-border-radius: 10;">
+                <Label text="QRIS (Quick Response Code Indonesian Standard)"
+                       style="-fx-font-size: 13px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #56301F;"/>
+
+                <VBox alignment="CENTER"
+                      maxWidth="-Infinity"
+                      style="-fx-background-color: white;
+                             -fx-padding: 12;
+                             -fx-background-radius: 12;
+                             -fx-border-color: #D8C7B8;
+                             -fx-border-radius: 12;
+                             -fx-effect: dropshadow(three-pass-box, rgba(73, 54, 41, 0.1), 10, 0, 0, 3);">
+                    <ImageView fx:id="qrisBarcodeImageView" fitWidth="230" fitHeight="306" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/qris-barcode.png"/>
+                        </image>
+                    </ImageView>
+                </VBox>
+
+                <Label text="Scan barcode QRIS di atas melalui m-Banking (BCA, Mandiri, BRI, BNI) atau e-Wallet (GoPay, OVO, Dana, ShopeePay)."
+                       wrapText="true"
+                       textAlignment="CENTER"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: #70452F;"/>
             </VBox>
 
         </VBox>

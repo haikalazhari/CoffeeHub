@@ -295,9 +295,23 @@ public class ProductsController {
             Parent root = loader.load();
 
             Stage stage = new Stage();
-            stage.setTitle("Add Product");
-            stage.setScene(new Scene(root));
+            stage.setTitle("Add Product - CoffeeHub");
+            stage.initOwner(productTable.getScene().getWindow());
             stage.initModality(Modality.APPLICATION_MODAL);
+            try {
+                stage.getIcons().add(new javafx.scene.image.Image(
+                        getClass().getResourceAsStream("/images/coffeehub-logo.png")
+                ));
+            } catch (Exception ignored) {
+            }
+            Scene scene = new Scene(root);
+            try {
+                scene.getStylesheets().add(
+                        getClass().getResource("/css/style.css").toExternalForm()
+                );
+            } catch (Exception ignored) {
+            }
+            stage.setScene(scene);
             stage.setResizable(false);
             stage.showAndWait();
 
@@ -322,9 +336,23 @@ public class ProductsController {
             controller.setProduct(product);
 
             Stage stage = new Stage();
-            stage.setTitle("Edit Product");
-            stage.setScene(new Scene(root));
+            stage.setTitle("Edit Product - CoffeeHub");
+            stage.initOwner(productTable.getScene().getWindow());
             stage.initModality(Modality.APPLICATION_MODAL);
+            try {
+                stage.getIcons().add(new javafx.scene.image.Image(
+                        getClass().getResourceAsStream("/images/coffeehub-logo.png")
+                ));
+            } catch (Exception ignored) {
+            }
+            Scene scene = new Scene(root);
+            try {
+                scene.getStylesheets().add(
+                        getClass().getResource("/css/style.css").toExternalForm()
+                );
+            } catch (Exception ignored) {
+            }
+            stage.setScene(scene);
             stage.setResizable(false);
             stage.showAndWait();
 

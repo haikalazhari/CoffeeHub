@@ -6,17 +6,21 @@ import java.util.List;
 import java.util.Locale;
 
 import com.voidsyntax.coffeehub.enums.OrderStatus;
+import com.voidsyntax.coffeehub.enums.PaymentMethod;
 import com.voidsyntax.coffeehub.enums.PaymentStatus;
 import com.voidsyntax.coffeehub.model.Order;
 import com.voidsyntax.coffeehub.model.OrderDetail;
 import com.voidsyntax.coffeehub.model.User;
 import com.voidsyntax.coffeehub.repository.OrderDAO;
 import com.voidsyntax.coffeehub.service.SessionManager;
+import com.voidsyntax.coffeehub.util.AlertUtil;
+import com.voidsyntax.coffeehub.util.QrisDialog;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -229,6 +233,32 @@ public class CustomerOrdersController {
                 + "-fx-border-radius: 8;"
         );
 
+        HBox paymentBox = new HBox(8);
+        paymentBox.setAlignment(Pos.CENTER_LEFT);
+        paymentBox.getChildren().add(paymentMethodLabel);
+
+        if (order.getPaymentMethod() == PaymentMethod.QRIS
+                && order.getPaymentStatus() == PaymentStatus.BELUM_BAYAR) {
+            Button btnQris = new Button("📱 Lihat Barcode");
+            btnQris.setStyle(
+                    "-fx-background-color: #D32F2F;"
+                    + "-fx-text-fill: white;"
+                    + "-fx-font-weight: bold;"
+                    + "-fx-font-size: 11px;"
+                    + "-fx-background-radius: 8;"
+                    + "-fx-padding: 4 10 4 10;"
+                    + "-fx-cursor: hand;"
+            );
+            btnQris.setOnAction(e -> {
+                QrisDialog.tampilkan(
+                        ordersContainer.getScene().getWindow(),
+                        order.getOrderCode(),
+                        order.getTotalAmount()
+                );
+            });
+            paymentBox.getChildren().add(btnQris);
+        }
+
         Region footerSpacer = new Region();
         HBox.setHgrow(footerSpacer, Priority.ALWAYS);
 
@@ -246,7 +276,7 @@ public class CustomerOrdersController {
         );
         totalBox.getChildren().addAll(totalTextLabel, totalAmountLabel);
 
-        footerBox.getChildren().addAll(paymentMethodLabel, footerSpacer, totalBox);
+        footerBox.getChildren().addAll(paymentBox, footerSpacer, totalBox);
 
         card.getChildren().addAll(
                 headerBox,
@@ -342,10 +372,15 @@ public class CustomerOrdersController {
             String judul,
             String pesan
     ) {
-        Alert alert = new Alert(tipe);
-        alert.setTitle(judul);
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
-        alert.showAndWait();
+        javafx.stage.Window owner = ordersContainer != null && ordersContainer.getScene() != null
+                ? ordersContainer.getScene().getWindow()
+                : null;
+        if (tipe == Alert.AlertType.ERROR) {
+            AlertUtil.error(owner, judul, judul, pesan);
+        } else if (tipe == Alert.AlertType.WARNING) {
+            AlertUtil.peringatan(owner, judul, judul, pesan);
+        } else {
+            AlertUtil.sukses(owner, judul, judul, pesan);
+        }
     }
 }

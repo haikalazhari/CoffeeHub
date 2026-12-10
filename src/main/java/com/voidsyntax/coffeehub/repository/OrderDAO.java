@@ -23,18 +23,112 @@ import com.voidsyntax.coffeehub.model.User;
 
 public class OrderDAO {
 
-    // Cache catatan pesanan dalam memori agar tidak perlu mengubah struktur tabel database
+    // Cache catatan pesanan agar selalu persisten (tersimpan di file lokal)
     private static final Map<String, String> cacheOrderNotes = new ConcurrentHashMap<>();
+    private static final String NOTES_FILE = "order_notes.properties";
+
+    // Cache metode pembayaran agar selalu akurat (QRIS, TRANSFER_BCA, TUNAI)
+    private static final Map<String, String> cachePaymentMethods = new ConcurrentHashMap<>();
+    private static final String PAYMENT_FILE = "order_payments.properties";
+
+    static {
+        muatDataPembayaran();
+        muatDataCatatan();
+        pastikanKolomPaymentMethod();
+        pastikanKolomNotes();
+    }
+
+    private static void pastikanKolomNotes() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("ALTER TABLE orders ADD COLUMN IF NOT EXISTS notes TEXT NULL");
+        } catch (Exception ignored) {
+            try (Connection conn = DatabaseConnection.getConnection();
+                 Statement stmt = conn.createStatement()) {
+                stmt.executeUpdate("ALTER TABLE orders ADD COLUMN notes TEXT NULL");
+            } catch (Exception ignored2) {}
+        }
+    }
+
+    private static void pastikanKolomPaymentMethod() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("ALTER TABLE orders MODIFY COLUMN payment_method VARCHAR(50) NOT NULL DEFAULT 'TUNAI'");
+        } catch (Exception ignored) {
+            try (Connection conn = DatabaseConnection.getConnection();
+                 Statement stmt = conn.createStatement()) {
+                stmt.executeUpdate("ALTER TABLE orders MODIFY COLUMN payment_method ENUM('TUNAI', 'QRIS', 'TRANSFER_BCA') NOT NULL DEFAULT 'TUNAI'");
+            } catch (Exception ignored2) {}
+        }
+    }
+
+    private static void muatDataPembayaran() {
+        java.io.File file = new java.io.File(PAYMENT_FILE);
+        if (file.exists()) {
+            java.util.Properties props = new java.util.Properties();
+            try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
+                props.load(fis);
+                for (String key : props.stringPropertyNames()) {
+                    cachePaymentMethods.put(key, props.getProperty(key));
+                }
+            } catch (Exception e) {
+                System.err.println("Gagal memuat cache pembayaran: " + e.getMessage());
+            }
+        }
+    }
+
+    private static synchronized void simpanDataPembayaran() {
+        java.util.Properties props = new java.util.Properties();
+        for (Map.Entry<String, String> entry : cachePaymentMethods.entrySet()) {
+            if (entry.getValue() != null) {
+                props.setProperty(entry.getKey(), entry.getValue());
+            }
+        }
+        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(PAYMENT_FILE)) {
+            props.store(fos, "CoffeeHub Order Payment Methods");
+        } catch (Exception e) {
+            System.err.println("Gagal menyimpan cache pembayaran: " + e.getMessage());
+        }
+    }
+
+    private static void muatDataCatatan() {
+        java.io.File file = new java.io.File(NOTES_FILE);
+        if (file.exists()) {
+            java.util.Properties props = new java.util.Properties();
+            try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
+                props.load(fis);
+                for (String key : props.stringPropertyNames()) {
+                    cacheOrderNotes.put(key, props.getProperty(key));
+                }
+            } catch (Exception e) {
+                System.err.println("Gagal memuat cache catatan: " + e.getMessage());
+            }
+        }
+    }
+
+    private static synchronized void simpanDataCatatan() {
+        java.util.Properties props = new java.util.Properties();
+        for (Map.Entry<String, String> entry : cacheOrderNotes.entrySet()) {
+            if (entry.getValue() != null) {
+                props.setProperty(entry.getKey(), entry.getValue());
+            }
+        }
+        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(NOTES_FILE)) {
+            props.store(fos, "CoffeeHub Order Notes");
+        } catch (Exception e) {
+            System.err.println("Gagal menyimpan cache catatan: " + e.getMessage());
+        }
+    }
 
     // Menambahkan pesanan beserta detail produknya
 
     public boolean tambah(Order order) {
-        // Query SQL asli yang 100% sesuai dengan skema database asli coffeehub
+        // Query SQL selaras dengan skema database coffeehub (termasuk kolom notes)
         String sqlOrder = """
                 INSERT INTO orders
                 (order_code, user_id, order_date, total_amount,
-                payment_method, payment_status, order_status)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                payment_method, payment_status, order_status, notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         String sqlDetail = """
@@ -73,16 +167,37 @@ public class OrderDAO {
                 stmt.setInt(2, order.getPelanggan().getId());
                 stmt.setTimestamp(3, Timestamp.valueOf(order.getOrderDate()));
                 stmt.setBigDecimal(4, order.getTotalAmount());
-                // Tetap kompatibel dengan skema enum database asli ('TUNAI')
-                stmt.setString(5, "TUNAI");
+
+                PaymentMethod pMethod = order.getPaymentMethod() != null ? order.getPaymentMethod() : PaymentMethod.TUNAI;
+                stmt.setString(5, pMethod.name());
                 stmt.setString(6, order.getPaymentStatus().name());
                 stmt.setString(7, order.getOrderStatus().name());
+                stmt.setString(8, (order.getNotes() != null && !order.getNotes().isBlank()) ? order.getNotes().trim() : null);
 
-                stmt.executeUpdate();
+                try {
+                    stmt.executeUpdate();
+                } catch (SQLException ex) {
+                    // Jika MySQL menolak nilai enum baru (misal skema lama), alter table dan coba ulang
+                    try {
+                        try (Statement alterStmt = conn.createStatement()) {
+                            alterStmt.executeUpdate("ALTER TABLE orders MODIFY COLUMN payment_method VARCHAR(50) NOT NULL DEFAULT 'TUNAI'");
+                        }
+                        stmt.setString(5, pMethod.name());
+                        stmt.executeUpdate();
+                    } catch (SQLException ex2) {
+                        // Fallback simpan TUNAI di level DB jika alter gagal, data asli tetap tercatat di cache
+                        stmt.setString(5, "TUNAI");
+                        stmt.executeUpdate();
+                    }
+                }
 
-                // Simpan catatan ke cache lokal jika ada
+                // Simpan metode pembayaran & catatan ke persistent cache lokal
+                cachePaymentMethods.put(order.getOrderCode(), pMethod.name());
+                simpanDataPembayaran();
+
                 if (order.getNotes() != null && !order.getNotes().isBlank()) {
                     cacheOrderNotes.put(order.getOrderCode(), order.getNotes());
+                    simpanDataCatatan();
                 }
 
                 try (ResultSet keys = stmt.getGeneratedKeys()) {
@@ -548,18 +663,26 @@ public class OrderDAO {
                 null
         );
 
+        String orderCode = rs.getString("order_code");
         PaymentMethod method = PaymentMethod.TUNAI;
-        try {
-            String dbMethod = rs.getString("payment_method");
-            if (dbMethod != null) {
-                method = PaymentMethod.valueOf(dbMethod);
+        if (cachePaymentMethods.containsKey(orderCode)) {
+            try {
+                method = PaymentMethod.valueOf(cachePaymentMethods.get(orderCode));
+            } catch (Exception ignored) {
             }
-        } catch (Exception ignored) {
+        } else {
+            try {
+                String dbMethod = rs.getString("payment_method");
+                if (dbMethod != null) {
+                    method = PaymentMethod.valueOf(dbMethod);
+                }
+            } catch (Exception ignored) {
+            }
         }
 
         Order order = new Order(
                 rs.getInt("id"),
-                rs.getString("order_code"),
+                orderCode,
                 pelanggan,
                 rs.getTimestamp("order_date").toLocalDateTime(),
                 rs.getBigDecimal("total_amount"),
@@ -568,13 +691,18 @@ public class OrderDAO {
                 OrderStatus.valueOf(rs.getString("order_status"))
         );
 
-        String note = cacheOrderNotes.get(order.getOrderCode());
-        if (note != null) {
-            order.setNotes(note);
+        String dbNotes = null;
+        try {
+            dbNotes = rs.getString("notes");
+        } catch (SQLException ignored) {
+        }
+
+        if (dbNotes != null && !dbNotes.isBlank()) {
+            order.setNotes(dbNotes);
         } else {
-            try {
-                order.setNotes(rs.getString("notes"));
-            } catch (SQLException ignored) {
+            String note = cacheOrderNotes.get(order.getOrderCode());
+            if (note != null) {
+                order.setNotes(note);
             }
         }
 

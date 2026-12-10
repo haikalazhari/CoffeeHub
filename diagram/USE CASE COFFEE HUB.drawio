@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="1. Format Sentral (Rekomendasi)" id="a2BZWn0eUyGR4l2wzPP2">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="960" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_box" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FAF8F5;strokeColor=#4E342E;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=20;spacingTop=12;fontFamily=Segoe UI, Arial;" value="" vertex="1">
+          <mxGeometry height="645" width="520" x="220" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFEBE9;strokeColor=#4E342E;strokeWidth=1.8;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="&lt;b&gt;Admin&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="60" x="75" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pelanggan" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFEBE9;strokeColor=#4E342E;strokeWidth=1.8;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="&lt;b&gt;Pelanggan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="60" x="825" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#FFA000;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontStyle=1;fontFamily=Segoe UI, Arial;" value="Mengakses Aplikasi" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#FFA000;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontStyle=1;fontFamily=Segoe UI, Arial;" value="Mengelola Profil Akun" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Mengelola Data Menu &amp;amp; Kategori" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Mengelola Stok Produk&amp;nbsp;" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Memproses Pesanan Pembayaran" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Melihat Laporan Penjualan" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Melihat Katalog Menu&amp;nbsp;" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Melakukan Pesanan" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E342E;strokeWidth=1.5;fontColor=#2C1A11;fontSize=12;fontFamily=Segoe UI, Arial;" value="Melihat Riwayat &amp;amp; Status Pesanan" vertex="1">
+          <mxGeometry height="46" width="260" x="350" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_1" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_2" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_3" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_4" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_5" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_adm_6" edge="1" parent="1" source="act_admin" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_pel_1" edge="1" parent="1" source="act_pelanggan" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_pel_2" edge="1" parent="1" source="act_pelanggan" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_pel_7" edge="1" parent="1" source="act_pelanggan" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_pel_8" edge="1" parent="1" source="act_pelanggan" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_pel_9" edge="1" parent="1" source="act_pelanggan" style="edgeStyle=none;html=1;endArrow=none;strokeColor=#4E342E;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

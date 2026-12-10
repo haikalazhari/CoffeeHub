@@ -182,7 +182,7 @@
                                    prefHeight="270"
                                    minHeight="210">
                             <columnResizePolicy>
-                                <TableView fx:constant="UNCONSTRAINED_RESIZE_POLICY"/>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
                             </columnResizePolicy>
                             <columns>
                                 <TableColumn fx:id="recentCodeColumn" text="Order Code" minWidth="130" prefWidth="145"/>

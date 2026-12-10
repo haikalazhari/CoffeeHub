@@ -12,8 +12,9 @@ import com.voidsyntax.coffeehub.model.Product;
 
 public class CartManager {
 
-    // Setiap user memiliki keranjang masing-masing.
+    // Setiap user memiliki keranjang dan draft catatan masing-masing.
     private static final Map<Integer, List<CartItem>> carts = new HashMap<>();
+    private static final Map<Integer, String> cartNotes = new HashMap<>();
 
     private CartManager() {
         // Mencegah pembuatan objek CartManager.
@@ -104,6 +105,22 @@ public class CartManager {
 
         if (cartItems != null) {
             cartItems.clear();
+        }
+        cartNotes.remove(userId);
+    }
+
+    public static String getCatatan(int userId) {
+        return cartNotes.getOrDefault(userId, "");
+    }
+
+    public static void setCatatan(int userId, String catatan) {
+        if (userId <= 0) {
+            return;
+        }
+        if (catatan == null || catatan.isBlank()) {
+            cartNotes.remove(userId);
+        } else {
+            cartNotes.put(userId, catatan);
         }
     }
 

@@ -11,6 +11,7 @@ import com.voidsyntax.coffeehub.repository.CategoryDAO;
 import com.voidsyntax.coffeehub.repository.ProductDAO;
 import com.voidsyntax.coffeehub.service.CartManager;
 import com.voidsyntax.coffeehub.service.SessionManager;
+import com.voidsyntax.coffeehub.util.AlertUtil;
 import com.voidsyntax.coffeehub.util.ProductDetailDialog;
 import com.voidsyntax.coffeehub.util.ToastUtil;
 
@@ -328,10 +329,15 @@ public class CustomerProductsController {
             String judul,
             String pesan
     ) {
-        Alert alert = new Alert(tipe);
-        alert.setTitle(judul);
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
-        alert.showAndWait();
+        javafx.stage.Window owner = productsContainer != null && productsContainer.getScene() != null
+                ? productsContainer.getScene().getWindow()
+                : null;
+        if (tipe == Alert.AlertType.ERROR) {
+            AlertUtil.error(owner, judul, judul, pesan);
+        } else if (tipe == Alert.AlertType.WARNING) {
+            AlertUtil.peringatan(owner, judul, judul, pesan);
+        } else {
+            AlertUtil.sukses(owner, judul, judul, pesan);
+        }
     }
 }
