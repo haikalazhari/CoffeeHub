@@ -1,5 +1,7 @@
 package com.voidsyntax.coffeehub.controller;
 
+import com.voidsyntax.coffeehub.controller.admin.AdminController;
+import com.voidsyntax.coffeehub.controller.customer.CustomerController;
 import com.voidsyntax.coffeehub.enums.Role;
 import com.voidsyntax.coffeehub.model.User;
 import com.voidsyntax.coffeehub.service.SessionManager;

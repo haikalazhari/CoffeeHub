@@ -11,7 +11,7 @@ import java.util.Properties;
 
 public class DatabaseConnection {
 
-    private static final String CONFIG_FILE = "database.properties";
+    private static final String CONFIG_FILE = "config/database.properties";
 
     private static Properties loadProperties() throws SQLException {
         Properties properties = new Properties();
@@ -20,8 +20,8 @@ public class DatabaseConnection {
 
         if (!Files.exists(configPath)) {
             throw new SQLException(
-                "File konfigurasi database.properties tidak ditemukan. " +
-                "Pastikan file berada di folder utama proyek CoffeeHub."
+                "File konfigurasi config/database.properties tidak ditemukan. " +
+                "Pastikan file berada di folder config proyek CoffeeHub."
             );
         }
 

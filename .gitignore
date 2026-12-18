@@ -2,6 +2,7 @@
 target/
 
 # Local database configuration
+config/database.properties
 database.properties
 
 # Environment and secret files

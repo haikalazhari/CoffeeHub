@@ -25,11 +25,11 @@ public class OrderDAO {
 
     // Cache catatan pesanan agar selalu persisten (tersimpan di file lokal)
     private static final Map<String, String> cacheOrderNotes = new ConcurrentHashMap<>();
-    private static final String NOTES_FILE = "order_notes.properties";
+    private static final String NOTES_FILE = "data/order_notes.properties";
 
     // Cache metode pembayaran agar selalu akurat (QRIS, TRANSFER_BCA, TUNAI)
     private static final Map<String, String> cachePaymentMethods = new ConcurrentHashMap<>();
-    private static final String PAYMENT_FILE = "order_payments.properties";
+    private static final String PAYMENT_FILE = "data/order_payments.properties";
 
     static {
         muatDataPembayaran();
@@ -84,7 +84,11 @@ public class OrderDAO {
                 props.setProperty(entry.getKey(), entry.getValue());
             }
         }
-        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(PAYMENT_FILE)) {
+        java.io.File file = new java.io.File(PAYMENT_FILE);
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(file)) {
             props.store(fos, "CoffeeHub Order Payment Methods");
         } catch (Exception e) {
             System.err.println("Gagal menyimpan cache pembayaran: " + e.getMessage());
@@ -113,7 +117,11 @@ public class OrderDAO {
                 props.setProperty(entry.getKey(), entry.getValue());
             }
         }
-        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(NOTES_FILE)) {
+        java.io.File file = new java.io.File(NOTES_FILE);
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(file)) {
             props.store(fos, "CoffeeHub Order Notes");
         } catch (Exception e) {
             System.err.println("Gagal menyimpan cache catatan: " + e.getMessage());
