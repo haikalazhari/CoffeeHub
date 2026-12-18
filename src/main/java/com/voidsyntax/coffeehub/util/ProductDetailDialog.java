@@ -3,7 +3,7 @@ package com.voidsyntax.coffeehub.util;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-import com.voidsyntax.coffeehub.controller.CustomerController;
+import com.voidsyntax.coffeehub.controller.customer.CustomerController;
 import com.voidsyntax.coffeehub.model.Product;
 import com.voidsyntax.coffeehub.model.User;
 import com.voidsyntax.coffeehub.service.CartManager;

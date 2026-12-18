@@ -16,7 +16,7 @@ import com.voidsyntax.coffeehub.model.User;
 public class UserDAO {
 
     private static final java.util.Map<Integer, String> userPhones = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final String PHONE_FILE = "user_phones.properties";
+    private static final String PHONE_FILE = "data/user_phones.properties";
 
     static {
         muatDataTelepon();
@@ -56,7 +56,11 @@ public class UserDAO {
                 props.setProperty(String.valueOf(entry.getKey()), entry.getValue());
             }
         }
-        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(PHONE_FILE)) {
+        java.io.File file = new java.io.File(PHONE_FILE);
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+        try (java.io.FileOutputStream fos = new java.io.FileOutputStream(file)) {
             props.store(fos, "CoffeeHub User Phone Numbers");
         } catch (java.io.IOException e) {
             System.err.println("Gagal menyimpan data telepon pengguna: " + e.getMessage());
