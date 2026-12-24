@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 
 import com.voidsyntax.coffeehub.enums.OrderStatus;
+import com.voidsyntax.coffeehub.enums.PaymentStatus;
 import com.voidsyntax.coffeehub.model.Category;
 import com.voidsyntax.coffeehub.model.Order;
 import com.voidsyntax.coffeehub.model.OrderDetail;
@@ -425,7 +426,7 @@ public class AlertUtil {
         );
 
         Label iconLabel = new Label("📋");
-        iconLabel.setStyle("-fx-font-size: 17px;");
+        iconLabel.setStyle("-fx-text-fill: #FFF8ED; -fx-font-size: 17px;");
         iconCircle.getChildren().add(iconLabel);
 
         VBox titleBox = new VBox(3);
@@ -457,16 +458,32 @@ public class AlertUtil {
         p2.setStyle("-fx-text-fill: #8B705D; -fx-font-size: 13px;");
         r1.getChildren().addAll(p1, p2);
 
-        HBox r2 = new HBox(20);
-        Label p3 = new Label("Metode: " + order.getPaymentMethod());
+        HBox r2 = new HBox(16);
+        r2.setAlignment(Pos.CENTER_LEFT);
+        Label p3 = new Label("Metode: " + (order.getPaymentMethod() != null ? order.getPaymentMethod() : "-"));
         p3.setStyle("-fx-text-fill: #8B705D; -fx-font-size: 13px;");
-        Label p4 = new Label("Pembayaran: " + order.getPaymentStatus());
-        p4.setStyle("-fx-font-weight: bold; -fx-text-fill: " + (order.getPaymentStatus() != null && "LUNAS".equals(order.getPaymentStatus().name()) ? "#047857;" : "#C2410C;") + "-fx-font-size: 13px;");
-        Label p5 = new Label("Status: " + order.getOrderStatus());
-        p5.setStyle("-fx-font-weight: bold; -fx-text-fill: #56301F; -fx-font-size: 13px;");
-        r2.getChildren().addAll(p3, p4, p5);
+        r2.getChildren().add(p3);
 
-        infoBox.getChildren().addAll(r1, r2);
+        HBox r3 = new HBox(18);
+        r3.setAlignment(Pos.CENTER_LEFT);
+
+        HBox paymentBox = new HBox(6);
+        paymentBox.setAlignment(Pos.CENTER_LEFT);
+        Label paymentTitle = new Label("Pembayaran:");
+        paymentTitle.setStyle("-fx-text-fill: #8B705D; -fx-font-size: 13px;");
+        Label paymentBadge = buatPaymentBadge(order.getPaymentStatus());
+        paymentBox.getChildren().addAll(paymentTitle, paymentBadge);
+
+        HBox statusBox = new HBox(6);
+        statusBox.setAlignment(Pos.CENTER_LEFT);
+        Label statusTitle = new Label("Status:");
+        statusTitle.setStyle("-fx-text-fill: #8B705D; -fx-font-size: 13px;");
+        Label statusBadge = buatOrderStatusBadge(order.getOrderStatus());
+        statusBox.getChildren().addAll(statusTitle, statusBadge);
+
+        r3.getChildren().addAll(paymentBox, statusBox);
+
+        infoBox.getChildren().addAll(r1, r2, r3);
 
         if (order.getNotes() != null && !order.getNotes().isBlank()) {
             Label noteLbl = new Label("Catatan: " + order.getNotes());
@@ -557,6 +574,79 @@ public class AlertUtil {
         dialogStage.centerOnScreen();
 
         dialogStage.showAndWait();
+    }
+
+    private static Label buatPaymentBadge(PaymentStatus status) {
+        Label badge = new Label();
+        String text;
+        String style;
+        if (status == PaymentStatus.LUNAS) {
+            text = "✓ Lunas";
+            style = "-fx-background-color: #ECFDF5; -fx-text-fill: #047857; -fx-border-color: #A7F3D0;";
+        } else if (status == PaymentStatus.BELUM_BAYAR) {
+            text = "⏳ Belum Bayar";
+            style = "-fx-background-color: #FFF7ED; -fx-text-fill: #C2410C; -fx-border-color: #FED7AA;";
+        } else {
+            text = "-";
+            style = "-fx-background-color: #F5EBE1; -fx-text-fill: #6D5A4D; -fx-border-color: #E8D8C8;";
+        }
+        badge.setText(text);
+        badge.setStyle(
+                style
+                + "-fx-border-radius: 12;"
+                + "-fx-background-radius: 12;"
+                + "-fx-padding: 3 10;"
+                + "-fx-font-size: 12px;"
+                + "-fx-font-weight: bold;"
+        );
+        return badge;
+    }
+
+    private static Label buatOrderStatusBadge(OrderStatus status) {
+        Label badge = new Label();
+        String text;
+        String style;
+        if (status == null) {
+            text = "-";
+            style = "-fx-background-color: #F5EBE1; -fx-text-fill: #6D5A4D; -fx-border-color: #E8D8C8;";
+        } else {
+            switch (status) {
+                case MENUNGGU -> {
+                    text = "🕒 Menunggu";
+                    style = "-fx-background-color: #FEFCE8; -fx-text-fill: #A16207; -fx-border-color: #FEF08A;";
+                }
+                case DIPROSES -> {
+                    text = "⚙️ Diproses";
+                    style = "-fx-background-color: #EFF6FF; -fx-text-fill: #1D4ED8; -fx-border-color: #BFDBFE;";
+                }
+                case SIAP -> {
+                    text = "📦 Siap";
+                    style = "-fx-background-color: #FAF5FF; -fx-text-fill: #7E22CE; -fx-border-color: #E9D5FF;";
+                }
+                case SELESAI -> {
+                    text = "✓ Selesai";
+                    style = "-fx-background-color: #ECFDF5; -fx-text-fill: #047857; -fx-border-color: #A7F3D0;";
+                }
+                case DIBATALKAN -> {
+                    text = "✕ Dibatalkan";
+                    style = "-fx-background-color: #FEF2F2; -fx-text-fill: #B91C1C; -fx-border-color: #FECACA;";
+                }
+                default -> {
+                    text = status.name();
+                    style = "-fx-background-color: #F5EBE1; -fx-text-fill: #56301F; -fx-border-color: #E8D8C8;";
+                }
+            }
+        }
+        badge.setText(text);
+        badge.setStyle(
+                style
+                + "-fx-border-radius: 12;"
+                + "-fx-background-radius: 12;"
+                + "-fx-padding: 3 10;"
+                + "-fx-font-size: 12px;"
+                + "-fx-font-weight: bold;"
+        );
+        return badge;
     }
 
     private static boolean tampilkanDialog(

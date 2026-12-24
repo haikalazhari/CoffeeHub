@@ -16,12 +16,21 @@ public class ProductDAO {
 
     static {
         hapusKolomImagePath();
+        sinkronkanKetersediaanStokKosong();
     }
 
     private static void hapusKolomImagePath() {
         try (Connection conn = DatabaseConnection.getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.executeUpdate("ALTER TABLE products DROP COLUMN IF EXISTS image_path");
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void sinkronkanKetersediaanStokKosong() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("UPDATE products SET is_available = 0 WHERE stock <= 0 AND is_available = 1");
         } catch (Exception ignored) {
         }
     }
@@ -43,11 +52,14 @@ public class ProductDAO {
                 stmt.setNull(1, java.sql.Types.INTEGER);
             }
 
+            boolean tersedia = product.getStok() > 0 && product.isTersedia();
+            product.setTersedia(tersedia);
+
             stmt.setString(2, product.getNama());
             stmt.setString(3, product.getDeskripsi());
             stmt.setBigDecimal(4, product.getHarga());
             stmt.setInt(5, product.getStok());
-            stmt.setBoolean(6, product.isTersedia());
+            stmt.setBoolean(6, tersedia);
 
             return stmt.executeUpdate() > 0;
 
@@ -161,11 +173,14 @@ public class ProductDAO {
                 stmt.setNull(1, java.sql.Types.INTEGER);
             }
 
+            boolean tersedia = product.getStok() > 0 && product.isTersedia();
+            product.setTersedia(tersedia);
+
             stmt.setString(2, product.getNama());
             stmt.setString(3, product.getDeskripsi());
             stmt.setBigDecimal(4, product.getHarga());
             stmt.setInt(5, product.getStok());
-            stmt.setBoolean(6, product.isTersedia());
+            stmt.setBoolean(6, tersedia);
             stmt.setInt(7, product.getId());
 
             return stmt.executeUpdate() > 0;
@@ -207,14 +222,17 @@ public class ProductDAO {
             );
         }
 
+        int stok = rs.getInt("stock");
+        boolean tersedia = stok > 0 && rs.getBoolean("is_available");
+
         return new Product(
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("description"),
                 rs.getBigDecimal("price"),
-                rs.getInt("stock"),
+                stok,
                 null,
-                rs.getBoolean("is_available"),
+                tersedia,
                 category
         );
     }

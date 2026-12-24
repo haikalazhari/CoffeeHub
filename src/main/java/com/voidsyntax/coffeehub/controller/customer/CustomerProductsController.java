@@ -12,6 +12,7 @@ import com.voidsyntax.coffeehub.repository.ProductDAO;
 import com.voidsyntax.coffeehub.service.CartManager;
 import com.voidsyntax.coffeehub.service.SessionManager;
 import com.voidsyntax.coffeehub.util.AlertUtil;
+import com.voidsyntax.coffeehub.util.CategoryStyleUtil;
 import com.voidsyntax.coffeehub.util.ProductDetailDialog;
 import com.voidsyntax.coffeehub.util.ToastUtil;
 
@@ -59,12 +60,9 @@ public class CustomerProductsController {
         // Tombol masing-masing kategori
         List<Category> daftarKategori = categoryDAO.tampilkanSemua();
         for (Category c : daftarKategori) {
-            String icon = switch (c.getNama().toLowerCase()) {
-                case "coffee" -> "☕ ";
-                case "non-coffee" -> "🍵 ";
-                default -> c.getNama().toLowerCase().contains("pastry") || c.getNama().toLowerCase().contains("bakery") ? "🥐 " : "🏷️ ";
-            };
-            Button btn = buatTombolFilter(icon + c.getNama(), c.getId());
+            String icon = CategoryStyleUtil.getIcon(c.getNama());
+            String label = icon.isEmpty() ? c.getNama() : icon + " " + c.getNama();
+            Button btn = buatTombolFilter(label, c.getId());
             categoryFilterBar.getChildren().add(btn);
             filterButtons.add(btn);
         }
@@ -167,40 +165,10 @@ public class CustomerProductsController {
         );
 
         Label kategoriLabel = new Label();
-        if (product.getKategori() != null) {
-            String katNama = product.getKategori().getNama();
-            if (katNama.equalsIgnoreCase("Coffee")) {
-                kategoriLabel.setText("☕ " + katNama);
-                kategoriLabel.setStyle(
-                        "-fx-background-color: #FAF4ED; -fx-text-fill: #56301F; -fx-font-weight: bold; " +
-                        "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #E8D8C8; -fx-border-radius: 8;"
-                );
-            } else if (katNama.equalsIgnoreCase("Non-Coffee")) {
-                kategoriLabel.setText("🍵 " + katNama);
-                kategoriLabel.setStyle(
-                        "-fx-background-color: #ECFDF5; -fx-text-fill: #047857; -fx-font-weight: bold; " +
-                        "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #A7F3D0; -fx-border-radius: 8;"
-                );
-            } else if (katNama.contains("Pastry") || katNama.contains("Bakery")) {
-                kategoriLabel.setText("🥐 " + katNama);
-                kategoriLabel.setStyle(
-                        "-fx-background-color: #FFF7ED; -fx-text-fill: #C2410C; -fx-font-weight: bold; " +
-                        "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #FED7AA; -fx-border-radius: 8;"
-                );
-            } else {
-                kategoriLabel.setText("🏷️ " + katNama);
-                kategoriLabel.setStyle(
-                        "-fx-background-color: #F5EBE1; -fx-text-fill: #70452F; -fx-font-weight: bold; " +
-                        "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8;"
-                );
-            }
-        } else {
-            kategoriLabel.setText("Tanpa Kategori");
-            kategoriLabel.setStyle(
-                    "-fx-background-color: #F3F4F6; -fx-text-fill: #6B7280; " +
-                    "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8;"
-            );
-        }
+        CategoryStyleUtil.applyBadge(
+                kategoriLabel,
+                product.getKategori() != null ? product.getKategori().getNama() : null
+        );
 
         titleRow.getChildren().addAll(namaLabel, kategoriLabel);
 

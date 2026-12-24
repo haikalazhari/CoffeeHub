@@ -147,7 +147,8 @@ public class OrderDAO {
 
         String sqlUpdateStock = """
                 UPDATE products
-                SET stock = stock - ?
+                SET is_available = IF(stock - ? <= 0, 0, is_available),
+                    stock = stock - ?
                 WHERE id = ?
                 AND stock >= ?
                 AND is_available = 1
@@ -232,8 +233,9 @@ public class OrderDAO {
                     }
 
                     stockStmt.setInt(1, quantity);
-                    stockStmt.setInt(2, productId);
-                    stockStmt.setInt(3, quantity);
+                    stockStmt.setInt(2, quantity);
+                    stockStmt.setInt(3, productId);
+                    stockStmt.setInt(4, quantity);
 
                     int stockUpdated = stockStmt.executeUpdate();
 

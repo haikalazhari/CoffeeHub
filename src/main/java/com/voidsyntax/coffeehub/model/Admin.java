@@ -2,6 +2,7 @@ package com.voidsyntax.coffeehub.model;
 
 import com.voidsyntax.coffeehub.enums.Role;
 
+//Inheritance (Pewarisan)-Admin mewarisi user
 public class Admin extends User {
     private String jabatan;
 
@@ -18,6 +19,7 @@ public class Admin extends User {
         this.jabatan = jabatan;
     }
 
+    //Polymorphism-Method yang sama dengan perilaku yang berbeda
     @Override
     public void tampilkanInfo() {
         System.out.println("=== INFORMASI ADMIN ===");

@@ -152,11 +152,14 @@ public class EditProductController {
             return;
         }
 
+        int stokLama = product.getStok();
+        boolean tersedia = stok > 0 && (stokLama <= 0 || availabilityCheckBox.isSelected());
+
         product.setNama(nama);
         product.setDeskripsi(deskripsi);
         product.setHarga(harga);
         product.setStok(stok);
-        product.setTersedia(availabilityCheckBox.isSelected());
+        product.setTersedia(tersedia);
         product.setKategori(categoryComboBox.getValue());
 
         boolean berhasil = productDAO.ubah(product);

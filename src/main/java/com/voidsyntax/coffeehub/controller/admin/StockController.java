@@ -6,6 +6,7 @@ import java.util.Optional;
 import com.voidsyntax.coffeehub.model.Product;
 import com.voidsyntax.coffeehub.repository.ProductDAO;
 import com.voidsyntax.coffeehub.util.AlertUtil;
+import com.voidsyntax.coffeehub.util.CategoryStyleUtil;
 import com.voidsyntax.coffeehub.util.ToastUtil;
 
 import javafx.beans.property.SimpleIntegerProperty;
@@ -103,31 +104,7 @@ public class StockController {
                     setText(null);
                 } else {
                     Label badge = new Label();
-                    if ("Coffee".equalsIgnoreCase(item)) {
-                        badge.setText("☕ " + item);
-                        badge.setStyle(
-                                "-fx-background-color: #FAF4ED; -fx-text-fill: #56301F; -fx-font-weight: bold; " +
-                                "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #E8D8C8; -fx-border-radius: 8;"
-                        );
-                    } else if ("Non-Coffee".equalsIgnoreCase(item)) {
-                        badge.setText("🍵 " + item);
-                        badge.setStyle(
-                                "-fx-background-color: #ECFDF5; -fx-text-fill: #047857; -fx-font-weight: bold; " +
-                                "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #A7F3D0; -fx-border-radius: 8;"
-                        );
-                    } else if (item.contains("Pastry") || item.contains("Bakery")) {
-                        badge.setText("🥐 " + item);
-                        badge.setStyle(
-                                "-fx-background-color: #FFF7ED; -fx-text-fill: #C2410C; -fx-font-weight: bold; " +
-                                "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8; -fx-border-color: #FED7AA; -fx-border-radius: 8;"
-                        );
-                    } else {
-                        badge.setText(item);
-                        badge.setStyle(
-                                "-fx-background-color: #F5EBE1; -fx-text-fill: #70452F; -fx-font-weight: bold; " +
-                                "-fx-font-size: 11px; -fx-padding: 3 9; -fx-background-radius: 8;"
-                        );
-                    }
+                    CategoryStyleUtil.applyBadge(badge, item);
                     setGraphic(badge);
                     setText(null);
                 }
@@ -301,6 +278,7 @@ public class StockController {
         }
 
         product.setStok(stokBaru);
+        product.setTersedia(stokBaru > 0);
         boolean berhasil = productDAO.ubah(product);
 
         if (berhasil) {

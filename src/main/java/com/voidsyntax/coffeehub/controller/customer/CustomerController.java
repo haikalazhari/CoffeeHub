@@ -10,6 +10,7 @@ import com.voidsyntax.coffeehub.model.User;
 import com.voidsyntax.coffeehub.repository.ProductDAO;
 import com.voidsyntax.coffeehub.service.SessionManager;
 import com.voidsyntax.coffeehub.util.AlertUtil;
+import com.voidsyntax.coffeehub.util.CategoryStyleUtil;
 import com.voidsyntax.coffeehub.util.ProductDetailDialog;
 import com.voidsyntax.coffeehub.util.ToastUtil;
 
@@ -153,15 +154,8 @@ public class CustomerController {
                     ? product.getKategori().getNama()
                     : "Menu Kopi";
 
-            Label kategoriLabel = new Label("☕ " + kategori);
-            kategoriLabel.setStyle(
-                    "-fx-background-color: #F7EFE7;" +
-                    "-fx-text-fill: #70452F;" +
-                    "-fx-font-size: 11px;" +
-                    "-fx-font-weight: bold;" +
-                    "-fx-background-radius: 10;" +
-                    "-fx-padding: 3 9 3 9;"
-            );
+            Label kategoriLabel = new Label();
+            CategoryStyleUtil.applyBadge(kategoriLabel, kategori);
 
             javafx.scene.layout.Region topSpacer = new javafx.scene.layout.Region();
             javafx.scene.layout.HBox.setHgrow(topSpacer, javafx.scene.layout.Priority.ALWAYS);

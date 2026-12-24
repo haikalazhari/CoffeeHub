@@ -25,7 +25,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -150,7 +149,8 @@ public class AdminController {
         recentCodeColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().getOrderCode())
         );
-
+        
+        //Anonymous-Class tanpa nama yang dibuat langsung saat dibutuhkan
         recentCodeColumn.setCellFactory(col -> new TableCell<>() {
             @Override
             protected void updateItem(String item, boolean empty) {

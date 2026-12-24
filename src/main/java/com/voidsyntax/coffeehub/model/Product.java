@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import com.voidsyntax.coffeehub.interfaces.Identifiable;
 
+//Class-Cetakan membuat object
 public class Product implements Identifiable {
     private int id;
     private String nama;
@@ -14,6 +15,7 @@ public class Product implements Identifiable {
     private boolean tersedia;
     private Category kategori;
 
+    //Constructor-input nilai dari product
     public Product(int id, String nama, String deskripsi,
                    BigDecimal harga, int stok, String gambar,
                    boolean tersedia, Category kategori) {
@@ -88,6 +90,7 @@ public class Product implements Identifiable {
         this.kategori = kategori;
     }
 
+    //Object-Hasil dari class
     public void tampilkanInfo() {
         System.out.println("=== INFORMASI PRODUK ===");
         System.out.println("ID        : " + id);

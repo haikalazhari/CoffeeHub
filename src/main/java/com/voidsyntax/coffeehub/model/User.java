@@ -3,6 +3,7 @@ package com.voidsyntax.coffeehub.model;
 import com.voidsyntax.coffeehub.enums.Role;
 import com.voidsyntax.coffeehub.interfaces.Identifiable;
 
+//Abstract Class-Class yang objectnya tidak bisa dibuat langsung.
 public abstract class User implements Identifiable {
     private int id;
     private String nama;

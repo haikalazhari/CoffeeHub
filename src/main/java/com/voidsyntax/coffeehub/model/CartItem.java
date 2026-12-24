@@ -3,7 +3,8 @@ package com.voidsyntax.coffeehub.model;
 import java.math.BigDecimal;
 
 public class CartItem {
-
+    
+    //Association-Hubungan antara CartItem dan Product
     private Product product;
     private int quantity;
 

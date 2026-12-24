@@ -124,6 +124,8 @@ public class AddProductController {
 
         Category kategori = categoryComboBox.getValue();
 
+        boolean tersedia = stok > 0 && availabilityCheckBox.isSelected();
+
         Product product = new Product(
                 0,
                 nama,
@@ -131,7 +133,7 @@ public class AddProductController {
                 harga,
                 stok,
                 null,
-                availabilityCheckBox.isSelected(),
+                tersedia,
                 kategori
         );
 

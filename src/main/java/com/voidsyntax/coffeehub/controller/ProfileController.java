@@ -205,8 +205,8 @@ public class ProfileController {
 
             // 6. Notifikasi sukses
             String pesanSukses = gantiPassword
-                    ? "Profil dan password Anda berhasil diperbarui di database!"
-                    : "Data profil Anda berhasil diperbarui di database!";
+                    ? "Profil dan password Anda berhasil diperbarui!"
+                    : "Data profile Anda berhasil diperbarui!";
 
             AlertUtil.sukses(
                     profileContainer.getScene().getWindow(),
